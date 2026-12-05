@@ -33,7 +33,7 @@ header{padding:32px 0 26px;border-bottom:3px solid var(--ink)}
 <div class="wrap">
 <header>
   <div class="brand">What's Up Manitoba</div>
-  <div class="week">This week · Dec 8 – 14, 2026</div>
+  <div class="week">Next 7 days · updated Dec 5</div>
   <nav class="jump">
     <a href="#sports"><i style="background:#F7F5F0"></i>Sports</a>
     <a href="#music"><i style="background:var(--blue)"></i>Music</a>
@@ -113,26 +113,45 @@ header{padding:32px 0 26px;border-bottom:3px solid var(--ink)}
 {
 const EV={
  sports:[
-  {code:"S1",resale:1,kick:"🏒 NHL · Tue Dec 8",title:"Jets vs Flyers",meta:"Canada Life Centre, Winnipeg · 7:00 PM · Canadian Armed Forces Night",tier:2,price:"from ~$54",url:"https://www.nhl.com/jets/tickets/single-game-tickets",label:"Tickets"},
-  {code:"S2",resale:1,kick:"🏒 WHL · Fri Dec 11",title:"Wheat Kings vs Oil Kings",meta:"Westoba Place, Brandon · 7:00 PM",tier:1,price:"from ~$23",url:"https://chl.ca/whl-wheatkings/",label:"Tickets"},
-  {code:"S3",resale:1,kick:"🏒 AHL · Sat Dec 12 + Sun Dec 13",title:"Moose vs Iowa Wild",meta:"Canada Life Centre, Winnipeg · 2:00 PM both days",tier:2,price:"from ~$35",family:1,url:"https://www.moosehockey.com/tickets",label:"Tickets"}],
+  {code:"S1",dates:["2026-12-08"],resale:1,kick:"🏒 NHL · Tue Dec 8",title:"Jets vs Flyers",meta:"Canada Life Centre, Winnipeg · 7:00 PM · Canadian Armed Forces Night",tier:2,price:"from ~$54",url:"https://www.nhl.com/jets/tickets/single-game-tickets",label:"Tickets"},
+  {code:"S2",dates:["2026-12-11"],resale:1,kick:"🏒 WHL · Fri Dec 11",title:"Wheat Kings vs Oil Kings",meta:"Westoba Place, Brandon · 7:00 PM",tier:1,price:"from ~$23",url:"https://chl.ca/whl-wheatkings/",label:"Tickets"},
+  {code:"S3",dates:["2026-12-12","2026-12-13"],resale:1,kick:"🏒 AHL · Sat Dec 12 + Sun Dec 13",title:"Moose vs Iowa Wild",meta:"Canada Life Centre, Winnipeg · 2:00 PM both days",tier:2,price:"from ~$35",family:1,url:"https://www.moosehockey.com/tickets",label:"Tickets"}],
  music:[
-  {code:"M1",resale:1,kick:"Rock · Wed Dec 9",title:"Gene Simmons Band",meta:"Centennial Concert Hall, Winnipeg · 8:00 PM",tier:3,price:"from ~$83",url:"https://centennialconcerthall.com/Online/article/GeneSimmonsBand",label:"Tickets"},
-  {code:"M2",kick:"Orchestra · Sat Dec 12 + Sun Dec 13",title:"How the Grinch Stole Christmas in Concert",meta:"Winnipeg Symphony Orchestra · Centennial Concert Hall · Sat 7:30 PM, Sun 2:00 PM",tier:2,price:"$27 – $92",family:1,url:"https://wso.ca/whats-on/mo3-how-the-grinch-stole-christmas-in-concert/",label:"Tickets"}],
+  {code:"M1",dates:["2026-12-09"],resale:1,kick:"Rock · Wed Dec 9",title:"Gene Simmons Band",meta:"Centennial Concert Hall, Winnipeg · 8:00 PM",tier:3,price:"from ~$83",url:"https://centennialconcerthall.com/Online/article/GeneSimmonsBand",label:"Tickets"},
+  {code:"M2",dates:["2026-12-12","2026-12-13"],kick:"Orchestra · Sat Dec 12 + Sun Dec 13",title:"How the Grinch Stole Christmas in Concert",meta:"Winnipeg Symphony Orchestra · Centennial Concert Hall · Sat 7:30 PM, Sun 2:00 PM",tier:2,price:"$27 – $92",family:1,url:"https://wso.ca/whats-on/mo3-how-the-grinch-stole-christmas-in-concert/",label:"Tickets"}],
  theatre:[
-  {code:"T1",resale:1,kick:"Musical · Tue Dec 8 – Sun Dec 13",title:"Anne of Green Gables – The Musical",meta:"Royal MTC John Hirsch Mainstage, Winnipeg · 7:30 PM, plus 2 PM Sat + Sun · last few seats",tier:3,price:"from ~$118",family:1,url:"https://royalmtc.ca/Current-Plays/Anne-of-Green-Gables-The-Musical.aspx",label:"Tickets"}],
+  {code:"T1",dates:["2026-12-08","2026-12-09","2026-12-10","2026-12-11","2026-12-12","2026-12-13"],end:"2026-12-20",resale:1,kick:"Musical · Tue Dec 8 – Sun Dec 13",title:"Anne of Green Gables – The Musical",meta:"Royal MTC John Hirsch Mainstage, Winnipeg · 7:30 PM, plus 2 PM Sat + Sun · last few seats",tier:3,price:"from ~$118",family:1,url:"https://royalmtc.ca/Current-Plays/Anne-of-Green-Gables-The-Musical.aspx",label:"Tickets"}],
  festivals:[
-  {code:"E1",kick:"Walk-through · Fri Dec 11 – Sun Dec 13",title:"Zoo Lights",meta:"Assiniboine Park Zoo, Winnipeg · 5 – 10 PM, last entry 9 PM",tier:1,price:"$18 + GST · 2 & under free",family:1,url:"https://www.assiniboinepark.ca/events/zoolights",label:"Tickets"},
-  {code:"E2",kick:"Drive-through · nightly until Jan 2",title:"Canad Inns Winter Wonderland",meta:"Red River Exhibition Park, Winnipeg",tier:2,price:"$30 per vehicle",family:1,url:"https://www.redriverex.com/events/canad-inns-winter-wonderland/",label:"Tickets"}],
+  {code:"E1",dates:["2026-12-11","2026-12-12","2026-12-13"],end:"2027-01-03",kick:"Walk-through · Fri Dec 11 – Sun Dec 13",title:"Zoo Lights",meta:"Assiniboine Park Zoo, Winnipeg · 5 – 10 PM, last entry 9 PM",tier:1,price:"$18 + GST · 2 & under free",family:1,url:"https://www.assiniboinepark.ca/events/zoolights",label:"Tickets"},
+  {code:"E2",start:"2026-11-27",end:"2027-01-02",kick:"Drive-through · nightly until Jan 2",title:"Canad Inns Winter Wonderland",meta:"Red River Exhibition Park, Winnipeg",tier:2,price:"$30 per vehicle",family:1,url:"https://www.redriverex.com/events/canad-inns-winter-wonderland/",label:"Tickets"}],
  free:[
-  {code:"F1",kick:"Arts · Sun Dec 13",title:"Canada Life Free Sunday at WAG-Qaumajuq",meta:"300 Memorial Blvd, Winnipeg · 11 AM – 5 PM · family art-making and tours",tier:0,family:1,free:1,url:"https://www.wag.ca/events/signature-events/canada-life-free-sundays/",label:"Info"}]
+  {code:"F1",dates:["2026-12-13"],kick:"Arts · Sun Dec 13",title:"Canada Life Free Sunday at WAG-Qaumajuq",meta:"300 Memorial Blvd, Winnipeg · 11 AM – 5 PM · family art-making and tours",tier:0,family:1,free:1,url:"https://www.wag.ca/events/signature-events/canada-life-free-sundays/",label:"Info"}]
 };
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const price=e=>e.tier===0?'FREE':'$'.repeat(e.tier)+'<b>'+'$'.repeat(4-e.tier)+'</b><small>'+esc(e.price)+'</small>';
+/* Countdown + auto-expiry, computed in the visitor's browser on Winnipeg time.
+   dates: exact event days; start/end: a nightly run; end alone = last day to keep listed. */
+const TODAY=new Intl.DateTimeFormat('en-CA',{timeZone:'America/Winnipeg'}).format(new Date());
+const dayDiff=(a,b)=>Math.round((Date.parse(a)-Date.parse(b))/864e5);
+function status(e){
+  const last=e.end||(e.dates&&e.dates[e.dates.length-1]);
+  if(last&&last<TODAY)return null;
+  if(e.start&&e.start<=TODAY)return 'On now · tonight';
+  if(e.dates&&e.dates.includes(TODAY))return 'Today';
+  const next=e.start||(e.dates||[]).find(d=>d>TODAY);
+  if(!next)return null;
+  const n=dayDiff(next,TODAY);
+  if(n===1)return 'Tomorrow';
+  if(n<=7)return 'In '+n+' days';
+  return '';
+}
 document.querySelectorAll('.list').forEach(l=>{
-  l.innerHTML=EV[l.dataset.cat].map(e=>`<a class="ev" href="${esc(e.url)}" target="_blank" rel="noopener" id="${e.code.toLowerCase()}">
+  const evs=EV[l.dataset.cat].map(e=>({...e,tag:status(e)})).filter(e=>e.tag!==null);
+  const sec=l.closest('section');
+  if(!evs.length){sec.hidden=true;const j=document.querySelector('.jump a[href="#'+sec.id+'"]');if(j)j.hidden=true;return;}
+  l.innerHTML=evs.map(e=>`<a class="ev" href="${esc(e.url)}" target="_blank" rel="noopener" id="${e.code.toLowerCase()}">
    <div class="row1"><span>${esc(e.kick)}</span><span class="code">${e.code}</span></div>
-   ${(e.soon||e.reminder)?`<div class="pills">${e.soon?`<span>⏳ Very soon · ${esc(e.soon)}</span>`:''}${e.reminder?'<span>🔁 Reminder</span>':''}</div>`:''}
+   ${e.tag?`<div class="pills"><span>⏳ ${esc(e.tag)}</span></div>`:''}
    <div class="ttl">${esc(e.title)}</div>
    <div class="meta">${esc(e.meta)}</div>
    ${(e.family||e.free)?`<div class="tags">${e.family?'<span><i style="background:var(--yellow)"></i>Family</span>':''}${e.free?'<span><i style="background:var(--lime);outline:2px solid #fff8"></i>Free</span>':''}</div>`:''}
