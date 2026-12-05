@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>What's Up Manitoba</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+/* VOICE: a weekly events board for Manitobans, quick to scan on a phone
+   IDEA: the bio page is the carousel unfolded: same colour bands, same codes (S1, M1, F1)
+   PICTURE: each category is a full-width colour band; each event a big tappable row
+   COLOUR/TYPE: sports paper #ECE8DF, music cobalt #1D3FBF, free green #17784A; Inter 900 titles
+   LAYOUT: one column, max 640px, big touch targets, key at the bottom */
+:root{color-scheme:light;--ink:#141414;--paper:#ECE8DF;--blue:#1D3FBF;--green:#17784A;--cream:#F4F1EA;--yellow:#F2C230;--lime:#2FBF71}
+*{box-sizing:border-box;min-width:0;margin:0;padding:0}
+body{background:#fff;color:var(--ink);font:17px/1.45 Inter,system-ui,sans-serif;overflow-x:clip}
+.wrap{max-width:640px;margin:0 auto;padding:0 20px}
+a{color:inherit}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+header{padding:32px 0 26px;border-bottom:3px solid var(--ink)}
+.brand{font-weight:900;font-size:clamp(40px,11vw,60px);line-height:.92;letter-spacing:-.04em}
+.week{margin-top:14px;font-size:20px;font-weight:600}
+.jump{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}
+.jump a{display:inline-flex;align-items:center;gap:10px;min-height:48px;padding:0 18px;border-radius:999px;font-weight:700;font-size:18px;text-decoration:none;border:2px solid var(--ink)}
+.jump i{width:16px;height:16px;border-radius:50%;display:inline-block;border:1px solid #0003}
+</style>
+<div class="wrap">
+<header>
+  <div class="brand">What's Up Manitoba</div>
+  <div class="week">This week · Dec 8 – 14, 2026</div>
+  <nav class="jump">
+    <a href="#sports"><i style="background:#F7F5F0"></i>Sports</a>
+    <a href="#music"><i style="background:var(--blue)"></i>Music</a>
+    <a href="#free"><i style="background:var(--lime)"></i>Free</a>
+  </nav>
+</header>
+</div>
+
+<style>
+.band{padding:34px 0 40px}
+.band h2{font-weight:900;font-size:clamp(40px,10vw,56px);line-height:.95;letter-spacing:-.035em}
+.ev{display:block;text-decoration:none;padding:22px 0;border-top:2px solid currentColor;margin-top:22px}
+.ev:first-of-type{margin-top:26px}
+.row1{display:flex;justify-content:space-between;align-items:baseline;gap:12px;font-weight:700;font-size:18px}
+.code{font-weight:900;font-size:22px}
+.ttl{font-weight:800;font-size:clamp(28px,7.5vw,36px);line-height:1.05;letter-spacing:-.02em;margin-top:8px}
+.meta{margin-top:10px;font-size:19px;font-weight:500;line-height:1.4}
+.tags{display:flex;flex-wrap:wrap;gap:16px;margin-top:12px;font-weight:700;font-size:17px}
+.tags span{display:inline-flex;align-items:center;gap:8px}
+.tags i{width:18px;height:18px;border-radius:50%;display:inline-block}
+.foot{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:16px}
+.price{font-weight:800;font-size:28px;letter-spacing:.04em;white-space:nowrap}
+.price b{opacity:.3}
+.price small{font-size:17px;font-weight:500;letter-spacing:0;opacity:.8;margin-left:8px}
+.btn{display:inline-flex;align-items:center;min-height:52px;padding:0 20px;border-radius:999px;font-weight:800;font-size:18px;white-space:nowrap;background:currentColor}
+.btn span{color:var(--bgc)}
+.rs{margin-top:12px;font-size:16px;font-weight:500;opacity:.85}
+.pills{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}.pills span{border:2px solid currentColor;border-radius:999px;padding:5px 14px;font-weight:800;font-size:15px}
+.ev:focus-visible{outline:3px solid var(--yellow);outline-offset:4px}
+</style>
+<section class="band" id="sports" style="background:var(--paper);color:var(--ink);--bgc:var(--paper)">
+  <div class="wrap"><h2>Sports</h2><div class="list" data-cat="sports"></div></div>
+</section>
+<section class="band" id="music" style="background:var(--blue);color:var(--cream);--bgc:var(--blue)">
+  <div class="wrap"><h2>Music</h2><div class="list" data-cat="music"></div></div>
+</section>
+<section class="band" id="free" style="background:var(--green);color:var(--cream);--bgc:var(--green)">
+  <div class="wrap"><h2>Free</h2><div class="list" data-cat="free"></div></div>
+</section>
+
+<style>
+.key{padding:34px 0 48px}
+.key h3{font-size:24px;font-weight:800;margin-bottom:14px}
+.kgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:26px}
+.kl{list-style:none;font-size:18px;font-weight:600}
+.kl li{display:flex;align-items:center;gap:12px;padding:6px 0}
+.kl i{width:20px;height:20px;border-radius:50%;display:inline-block;border:1px solid #0002}
+.kl .p{display:flex;justify-content:space-between;width:100%}
+.note{margin-top:28px;font-size:16px;color:#444}
+</style>
+<div class="wrap key">
+  <div class="kgrid">
+    <div><h3>Colours</h3><ul class="kl">
+      <li><i style="background:#1D3FBF"></i>Music</li><li><i style="background:#6B3FA0"></i>Theatre</li>
+      <li><i style="background:#1A1A1A"></i>Cinema</li><li><i style="background:#E0712C"></i>Festivals</li>
+      <li><i style="background:#8A5A3B"></i>Arts &amp; culture</li><li><i style="background:#C8352E"></i>Food &amp; markets</li>
+      <li><i style="background:#F7F5F0"></i>Sports</li>
+      <li><i style="background:var(--yellow)"></i>Family tag</li><li><i style="background:var(--lime)"></i>Free tag</li>
+    </ul></div>
+    <div><h3>Price</h3><ul class="kl">
+      <li class="p"><b>$</b>under $25</li><li class="p"><b>$$</b>$25 – 59</li>
+      <li class="p"><b>$$$</b>$60 – 119</li><li class="p"><b>$$$$</b>$120+</li>
+    </ul></div>
+  </div>
+  <p class="note">Every button goes to the official event page. A price with ~ is the lowest resale price we found, not the official price, so compare before you buy. Prices change. Always confirm dates and prices with the organizer before you go.</p>
+</div>
+
+<script>
+{
+const EV={
+ sports:[
+  {code:"S1",resale:1,kick:"🏒 NHL · Tue Dec 8",title:"Jets vs Flyers",meta:"Canada Life Centre, Winnipeg · 7:00 PM · Canadian Armed Forces Night",tier:2,price:"from ~$54",url:"https://www.nhl.com/jets/tickets/single-game-tickets",label:"Tickets"},
+  {code:"S2",resale:1,kick:"🏒 WHL · Fri Dec 11",title:"Wheat Kings vs Oil Kings",meta:"Westoba Place, Brandon · 7:00 PM",tier:1,price:"from ~$23",url:"https://chl.ca/whl-wheatkings/",label:"Tickets"},
+  {code:"S3",resale:1,kick:"🏒 AHL · Sat Dec 12 + Sun Dec 13",title:"Moose vs Iowa Wild",meta:"Canada Life Centre, Winnipeg · 2:00 PM both days",tier:2,price:"from ~$35",family:1,url:"https://www.moosehockey.com/tickets",label:"Tickets"}],
+ music:[
+  {code:"M1",resale:1,kick:"Rock · Wed Dec 9",title:"Gene Simmons Band",meta:"Centennial Concert Hall, Winnipeg · 8:00 PM",tier:3,price:"from ~$83",url:"https://centennialconcerthall.com/Online/article/GeneSimmonsBand",label:"Tickets"},
+  {code:"M2",kick:"Orchestra · Sat Dec 12 + Sun Dec 13",title:"How the Grinch Stole Christmas in Concert",meta:"Winnipeg Symphony Orchestra · Centennial Concert Hall · Sat 7:30 PM, Sun 2:00 PM",tier:2,price:"$27 – $92",family:1,url:"https://wso.ca/whats-on/mo3-how-the-grinch-stole-christmas-in-concert/",label:"Tickets"}],
+ free:[
+  {code:"F1",kick:"Arts · Sun Dec 13",title:"Canada Life Free Sunday at WAG-Qaumajuq",meta:"300 Memorial Blvd, Winnipeg · 11 AM – 5 PM · family art-making and tours",tier:0,family:1,free:1,url:"https://www.wag.ca/events/signature-events/canada-life-free-sundays/",label:"Info"}]
+};
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const price=e=>e.tier===0?'FREE':'$'.repeat(e.tier)+'<b>'+'$'.repeat(4-e.tier)+'</b><small>'+esc(e.price)+'</small>';
+document.querySelectorAll('.list').forEach(l=>{
+  l.innerHTML=EV[l.dataset.cat].map(e=>`<a class="ev" href="${esc(e.url)}" target="_blank" rel="noopener" id="${e.code.toLowerCase()}">
+   <div class="row1"><span>${esc(e.kick)}</span><span class="code">${e.code}</span></div>
+   ${(e.soon||e.reminder)?`<div class="pills">${e.soon?`<span>⏳ Very soon · ${esc(e.soon)}</span>`:''}${e.reminder?'<span>🔁 Reminder</span>':''}</div>`:''}
+   <div class="ttl">${esc(e.title)}</div>
+   <div class="meta">${esc(e.meta)}</div>
+   ${(e.family||e.free)?`<div class="tags">${e.family?'<span><i style="background:var(--yellow)"></i>Family</span>':''}${e.free?'<span><i style="background:var(--lime);outline:2px solid #fff8"></i>Free</span>':''}</div>`:''}
+   <div class="foot"><span class="price">${price(e)}</span><span class="btn"><span>${e.label} ↗</span></span></div>
+   ${e.resale?'<div class="rs">~ Lowest resale price we found. Check the official site and other sellers before you buy.</div>':''}
+  </a>`).join('');
+});
+}
+</script>
+</body>
+</html>
