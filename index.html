@@ -146,17 +146,28 @@ const price=e=>e.tier===0?'FREE':'$'.repeat(e.tier)+'<b>'+'$'.repeat(4-e.tier)+'
    dates: exact event days; start/end: a nightly run; end alone = last day to keep listed. */
 const TODAY=new Intl.DateTimeFormat('en-CA',{timeZone:'America/Winnipeg'}).format(new Date());
 const dayDiff=(a,b)=>Math.round((Date.parse(a)-Date.parse(b))/864e5);
+const fmt=d=>new Date(d+'T12:00:00Z').toLocaleDateString('en-US',{timeZone:'UTC',weekday:'short',month:'short',day:'numeric'}).replace(',','');
+const fmtShort=d=>new Date(d+'T12:00:00Z').toLocaleDateString('en-US',{timeZone:'UTC',month:'short',day:'numeric'});
+/* The event's own date(s), shown next to every countdown tag. */
+function when(e){
+  const up=(e.dates||[]).filter(d=>d>=TODAY);
+  if(up.length&&up.length<=3)return up.map(fmt).join(' + ');
+  if(up.length)return fmt(up[0])+' · until '+fmtShort(e.end||up[up.length-1]);
+  if(e.start&&e.end)return e.start<=TODAY?'until '+fmt(e.end):fmtShort(e.start)+' – '+fmtShort(e.end);
+  return '';
+}
 function status(e){
   const last=e.end||(e.dates&&e.dates[e.dates.length-1]);
   if(last&&last<TODAY)return null;
-  if(e.start&&e.start<=TODAY)return 'On now · tonight';
-  if(e.dates&&e.dates.includes(TODAY))return 'Today';
+  const w=when(e),add=t=>w?t+' · '+w:t;
+  if(e.start&&e.start<=TODAY)return add('On now');
+  if(e.dates&&e.dates.includes(TODAY))return add('Today');
   const next=e.start||(e.dates||[]).find(d=>d>TODAY);
   if(!next)return null;
   const n=dayDiff(next,TODAY);
-  if(n===1)return 'Tomorrow';
-  if(n<=7)return 'In '+n+' days';
-  return '';
+  if(n===1)return add('Tomorrow');
+  if(n<=7)return add('In '+n+' days');
+  return w;
 }
 document.querySelectorAll('.list').forEach(l=>{
   const evs=EV[l.dataset.cat].map(e=>({...e,tag:status(e)})).filter(e=>e.tag!==null);
